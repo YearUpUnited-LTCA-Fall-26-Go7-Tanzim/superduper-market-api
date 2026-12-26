@@ -13,13 +13,14 @@ public class CategoryService
 
     public CategoryService(CategoryRepository categoryRepository)
     {
+
         this.categoryRepository = categoryRepository;
     }
 
     public List<Category> getAllCategories()
     {
         // get all categories
-        return null;
+        return categoryRepository.findAll();
     }
 
     public Category getById(int categoryId)
