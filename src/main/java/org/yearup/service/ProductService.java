@@ -14,6 +14,7 @@ public class ProductService
 
     public ProductService(ProductRepository productRepository)
     {
+
         this.productRepository = productRepository;
     }
 
@@ -33,11 +34,13 @@ public class ProductService
 
     public List<Product> listByCategoryId(int categoryId)
     {
+
         return productRepository.findByCategoryId(categoryId);
     }
 
     public Product getById(int productId)
     {
+
         return productRepository.findById(productId).orElse(null);
     }
 
@@ -62,6 +65,7 @@ public class ProductService
 
     public void delete(int productId)
     {
+
         productRepository.deleteById(productId);
     }
 }
