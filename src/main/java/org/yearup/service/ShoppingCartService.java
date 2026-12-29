@@ -1,8 +1,12 @@
 package org.yearup.service;
 
 import org.springframework.stereotype.Service;
+import org.yearup.models.CartItem;
 import org.yearup.models.ShoppingCart;
+import org.yearup.models.ShoppingCartItem;
 import org.yearup.repository.ShoppingCartRepository;
+
+import java.util.List;
 
 @Service
 public class ShoppingCartService
@@ -20,7 +24,15 @@ public class ShoppingCartService
     public ShoppingCart getByUserId(int userId)
     {
         // load the user's cart rows, look up each product, and build the ShoppingCart
-        return null;
+        ShoppingCart cart = new ShoppingCart();
+        List<CartItem> rows = shoppingCartRepository.findByUserId(userId);
+        for (CartItem row : rows) {
+            ShoppingCartItem item = new ShoppingCartItem();
+            item.setProduct(productService.getById(row.getProductId()));
+            item.setQuantity(row.getQuantity());
+            cart.add(item);
+        }
+        return cart;
     }
 
     // add additional methods here
