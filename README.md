@@ -14,12 +14,30 @@ and sends back the right data.
 - Browse products and filter them by category, price and subcategory
 - View all categories, one category, or the products in a category
 - Let admins add, update and delete categories
+- Let logged-in customers see their cart add to it, and clear it
 
 ## How it works
 Each request goes through the same layers:
 
+```mermaid
+flowchart LR
+    W[Website] --> C[Controller]
+    C --> S[Service]
+    S --> R[Repository]
+    R --> D[(MySQL database)]
+```
+
 Controller -> Service -> Repository -> Database
 
+## Screenshots
+### Store home page
+![Store home page](screenshots/home.png)
+
+### Shopping cart
+![Shopping cart](screenshots/cart.png)
+
+### Testing with Insomnia
+![Insomnia test passing](screenshots/insomnia.png)
 ## How to run it
 1. Run `database/create_database_easyshop.sql` in MySQL Workbench
 2. Set the `DB_PASSWORD` environment variable to your MySQL password
